@@ -1,0 +1,44 @@
+# Node.js dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Electron build output
+dist/
+*.dmg
+*.exe
+*.deb
+*.rpm
+
+# macOS specific
+.DS_Store
+
+# Windows Installer files
+*.apk
+
+# VS Code settings (if you're using VS Code)
+.vscode/
+
+# macOS specific files (for Finder)
+Thumbs.db
+
+# Optional: .env file for environment variables (if you're using environment variables)
+.env
+
+# npm debug log
+npm-debug.log*
+
+# Yarn lockfile (if you're using Yarn)
+yarn-debug.log
+yarn-error.log
+
+# Coverage reports (if you have test coverage enabled)
+coverage/
+
+# Temporary files
+*.swp
+*.swo
+
+# Electron specific (optional)
+*.asar
