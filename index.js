@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, Notification } = require('electron');
 const path = require('path');
 
 const createWindow = () => {
@@ -51,6 +51,13 @@ const createWindow = () => {
 	ipcMain.handle('window:close', (event) => {
 		const win = BrowserWindow.fromWebContents(event.sender);
 		if (win) win.close();
+	});
+
+	ipcMain.handle('app:notify', (event, options) => {
+		const title = options && options.title ? options.title : 'Notification';
+		const body = options && options.body ? options.body : '';
+		// On macOS, notifications require user permission via OS settings; Electron forwards to system.
+		new Notification({ title, body, silent: false }).show();
 	});
 }
 

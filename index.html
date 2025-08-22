@@ -18,6 +18,11 @@
             border-bottom: 1px solid #000;
         }
         .window-controls { -webkit-app-region: no-drag; display: flex; gap: 4px; }
+        .mac-controls { display: none; -webkit-app-region: no-drag; align-items: center; gap: 8px; padding: 0 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.close { background: #ff5f57; }
+        .dot.min { background: #febc2e; }
+        .dot.max { background: #28c840; }
         .btn {
             width: 46px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
             border-radius: 4px; color: var(--fg); background: transparent; border: none; cursor: pointer;
@@ -34,6 +39,11 @@
 </head>
 <body>
     <div class="titlebar">
+        <div class="mac-controls">
+            <div id="mac-close" class="dot close" title="Close"></div>
+            <div id="mac-min" class="dot min" title="Minimize"></div>
+            <div id="mac-max" class="dot max" title="Maximize"></div>
+        </div>
         <div class="title">My Electron App</div>
         <div class="window-controls">
             <button id="min-btn" class="btn" aria-label="Minimize" title="Minimize">
@@ -56,6 +66,7 @@
     <div class="content">
         <h2>Custom Toolbar Window</h2>
         <p>Use the buttons at the top right to control the window.</p>
+        <button id="notify" class="btn" style="width:auto;height:auto;padding:6px 10px;border:1px solid #3a3a3a;border-radius:6px">Notify</button>
     </div>
 </body>
 </html>
